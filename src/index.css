@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+/* Design tokens taken from the Figma file (it defines no variables,
+   so these are the literal values used across the screens). */
+@theme {
+  --color-canvas: #f7f5f0;
+  --color-surface: #fffefa;
+  --color-sidebar: #f0ece4;
+  --color-sunken: #f3efe7;
+  --color-line: #ded7cb;
+
+  --color-ink: #302c29;
+  --color-muted: #79716a;
+
+  --color-brand: #8b3a3a;
+  --color-brand-dark: #7a3232;
+  --color-brand-soft: #e8cfca;
+  --color-brand-mid: #b56d69;
+
+  --color-success: #3f6a4e;
+  --color-success-bg: #e8f0e6;
+  --color-warning: #956622;
+  --color-warning-bg: #f7eedb;
+  --color-danger: #a33632;
+  --color-danger-bg: #f9e7e2;
+
+  --color-bar-expense: #c2a68e;
+
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Lora", ui-serif, Georgia, serif;
+  --font-mono: "Roboto Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Receipt printing: only the receipt is printed, sized for an 80 mm roll. */
+@media print {
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 80mm; border: 0 !important; }
+  @page { margin: 6mm; }
+}
