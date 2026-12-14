@@ -32,11 +32,6 @@ The back end does not exist yet: `src/api/client.ts` is a **mock server** kept i
 - `src/lib/roles.ts`      menus and which role may open which area
 - `src/pages/...`         one folder per role; `src/components/ui` shared pieces
 
-## Decisions still open (see the chat)
-Shared role accounts vs individual accounts · profit formula · SKU/status/threshold fields missing from the
-DB schema · duplicate product = block (Figma) or add stock (FR-07) · GCash pending deducts stock?
-(Figma: no) · shop city on receipts (Figma: Quezon City, docs: Mandaluyong City)
-
 ## Not production-safe yet
 Demo password, browser-stored data and the browser-held session are placeholders. The real server must
 verify passwords (bcrypt), issue a signed httpOnly session, enforce roles and re-check every total and stock level.
